@@ -2,8 +2,8 @@
 title: "还是一点日常这样"
 date: 2025-06-03 20:00:00 +0800
 permalink: /posts/2025-06-03-daily-life-notes/
-section: personal
-tags: [Personal, Life]
+section: life
+tags: [Life]
 excerpt: "公众号停摆许久之后脉冲式更新的一点日常，回归“朋友圈的本质”，随便发点近况。"
 toc: false
 ---

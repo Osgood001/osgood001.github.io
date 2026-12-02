@@ -2,8 +2,8 @@
 title: "Just Panic and just do it"
 date: 2025-07-04 20:00:00 +0800
 permalink: /posts/2025-07-04-just-panic-and-just-do-it/
-section: personal
-tags: [Personal, Life]
+section: life
+tags: [Life, Thinking & Choices]
 excerpt: "走廊黑板上的《青玉案·元夕》、主线剧情之外的压力与收获——不管啦，Just panic and just do it!"
 toc: false
 ---

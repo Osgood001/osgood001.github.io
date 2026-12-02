@@ -2,8 +2,8 @@
 title: "快速验证，和信息增益"
 date: 2026-08-03 20:00:00 +0800
 permalink: /posts/2026-08-03-fast-verification-and-information-gain/
-section: personal
-tags: [Personal, Notes, Simulation, Research]
+section: essays
+tags: [Thinking & Choices, Science & Research, AI & Agents]
 excerpt: "从“Simulation”与开源黑客松的快速验证出发，到思维的真正转变：不再只追求快速验证，而是开始追求信息增益。"
 toc: false
 ---

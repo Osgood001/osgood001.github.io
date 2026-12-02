@@ -16,8 +16,14 @@ author_profile: false
     <nav class="journal-filter" aria-label="Filter posts by category">
       <button type="button" class="journal-filter__btn is-active" data-filter="all" aria-pressed="true">All</button>
       <button type="button" class="journal-filter__btn" data-filter="research" aria-pressed="false">Research &amp; Tech</button>
-      <button type="button" class="journal-filter__btn" data-filter="personal" aria-pressed="false">Personal</button>
+      <button type="button" class="journal-filter__btn" data-filter="essays" aria-pressed="false">Essays</button>
+      <button type="button" class="journal-filter__btn" data-filter="life" aria-pressed="false">Life</button>
     </nav>
+
+    <div class="journal-active-tag" hidden aria-live="polite">
+      <span>Filtered by <strong data-active-tag-label></strong></span>
+      <button type="button" class="journal-active-tag__clear" aria-label="Clear tag filter">Clear &times;</button>
+    </div>
 
     {% assign current_year = '' %}
     {% for post in site.posts %}
@@ -28,7 +34,7 @@ author_profile: false
         <h2 id="year-{{ post_year }}" class="journal-year__title">{{ post_year }}</h2>
         {% assign current_year = post_year %}
       {% endif %}
-      <article class="journal-post" data-section="{{ post.section | default: 'research' }}">
+      <article class="journal-post" data-section="{{ post.section | default: 'research' }}" data-tags="{{ post.tags | join: '|' }}">
         <time class="journal-post__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d' }}</time>
         <div class="journal-post__body">
           <h3 class="journal-post__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
@@ -36,6 +42,13 @@ author_profile: false
           {% if post.excerpt %}
             {% assign summary = post.excerpt | markdownify | strip_html | strip_newlines | strip %}
             <p class="journal-post__excerpt">{{ summary | truncate: 240 }}</p>
+          {% endif %}
+          {% if post.tags and post.tags.size > 0 %}
+            <div class="journal-post__tags" aria-label="Post tags">
+              {% for tag in post.tags %}
+                <button type="button" class="journal-tag" data-tag="{{ tag | escape }}" aria-pressed="false">#{{ tag }}</button>
+              {% endfor %}
+            </div>
           {% endif %}
         </div>
       </article>
@@ -49,25 +62,70 @@ author_profile: false
   var btns = document.querySelectorAll('.journal-filter__btn');
   var posts = document.querySelectorAll('.journal-post');
   var years = document.querySelectorAll('.journal-year');
+  var tagBtns = document.querySelectorAll('.journal-tag');
+  var activeTagBar = document.querySelector('.journal-active-tag');
+  var activeTagLabel = document.querySelector('[data-active-tag-label]');
+  var clearTagBtn = document.querySelector('.journal-active-tag__clear');
+
+  var activeSection = 'all';
+  var activeTag = '';
+
+  function applyFilters() {
+    posts.forEach(function (p) {
+      var sec = p.getAttribute('data-section') || 'research';
+      var rawTags = p.getAttribute('data-tags') || '';
+      var tags = rawTags ? rawTags.split('|') : [];
+      var matchSection = activeSection === 'all' || sec === activeSection;
+      var matchTag = !activeTag || tags.indexOf(activeTag) !== -1;
+      p.style.display = (matchSection && matchTag) ? '' : 'none';
+    });
+
+    years.forEach(function (y) {
+      var visible = Array.prototype.some.call(y.querySelectorAll('.journal-post'), function (p) {
+        return p.style.display !== 'none';
+      });
+      y.style.display = visible ? '' : 'none';
+    });
+
+    tagBtns.forEach(function (tb) {
+      var isMatch = activeTag !== '' && tb.getAttribute('data-tag') === activeTag;
+      tb.classList.toggle('is-active', isMatch);
+      tb.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
+    });
+
+    if (activeTag) {
+      activeTagLabel.textContent = '#' + activeTag;
+      activeTagBar.hidden = false;
+    } else {
+      activeTagBar.hidden = true;
+    }
+  }
+
   btns.forEach(function (btn) {
     btn.addEventListener('click', function () {
-      var filter = btn.getAttribute('data-filter');
+      activeSection = btn.getAttribute('data-filter');
       btns.forEach(function (b) {
         var active = b === btn;
         b.classList.toggle('is-active', active);
         b.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
-      posts.forEach(function (p) {
-        var sec = p.getAttribute('data-section') || 'research';
-        p.style.display = (filter === 'all' || sec === filter) ? '' : 'none';
-      });
-      years.forEach(function (y) {
-        var visible = Array.prototype.some.call(y.querySelectorAll('.journal-post'), function (p) {
-          return p.style.display !== 'none';
-        });
-        y.style.display = visible ? '' : 'none';
-      });
+      applyFilters();
     });
   });
+
+  tagBtns.forEach(function (tb) {
+    tb.addEventListener('click', function () {
+      var clicked = tb.getAttribute('data-tag');
+      activeTag = (activeTag === clicked) ? '' : clicked;
+      applyFilters();
+    });
+  });
+
+  if (clearTagBtn) {
+    clearTagBtn.addEventListener('click', function () {
+      activeTag = '';
+      applyFilters();
+    });
+  }
 })();
 </script>

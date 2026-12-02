@@ -2,8 +2,8 @@
 title: "个人的奋斗（三）"
 date: 2024-12-23 20:00:00 +0800
 permalink: /posts/2024-12-23-personal-struggle-3/
-section: personal
-tags: [Personal, Life]
+section: life
+tags: [Life, Science & Research]
 excerpt: "北京冬至前后的随想：从《矩阵计算六讲》、科研里的好玩与不好玩，聊到对新一年多读书、做游戏的期待。"
 toc: false
 ---

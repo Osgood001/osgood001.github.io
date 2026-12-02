@@ -507,3 +507,67 @@ h1, h2, h3, h4, h5, h6 {
     line-height: 1.5;
   }
 }
+
+.journal-active-tag {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+  margin: -1.1rem 0 1.6rem;
+  color: $journal-muted;
+  font-size: 0.84rem;
+
+  &[hidden] {
+    display: none;
+  }
+
+  strong {
+    color: $journal-ink;
+    font-weight: 600;
+  }
+}
+
+.journal-active-tag__clear {
+  appearance: none;
+  background: none;
+  border: 1px solid $journal-rule;
+  border-radius: 4px;
+  padding: 0.1rem 0.45rem;
+  color: $journal-muted;
+  font-family: inherit;
+  font-size: 0.78rem;
+  cursor: pointer;
+
+  &:hover {
+    color: $journal-ink;
+    border-color: $journal-muted;
+  }
+}
+
+.journal-post__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.45rem;
+}
+
+.journal-tag {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  color: $journal-muted;
+  font-family: inherit;
+  font-size: 0.78rem;
+  line-height: 1.4;
+  cursor: pointer;
+  transition: color 0.15s ease;
+
+  &:hover,
+  &.is-active {
+    color: $journal-accent;
+  }
+
+  &.is-active {
+    font-weight: 600;
+  }
+}

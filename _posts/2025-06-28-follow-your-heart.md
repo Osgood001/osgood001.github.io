@@ -2,8 +2,8 @@
 title: "听从己心，疾战则存"
 date: 2025-06-28 20:00:00 +0800
 permalink: /posts/2025-06-28-follow-your-heart/
-section: personal
-tags: [Personal, Life]
+section: essays
+tags: [Thinking & Choices, Era & Society, Life]
 excerpt: "毕业季园区里的跳蚤市场、园区的三花猫，以及在信息差与下一阶段路口关于选择的一点思考。"
 toc: false
 ---

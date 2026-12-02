@@ -2,8 +2,8 @@
 title: "个人的奋斗（二）"
 date: 2024-12-16 20:00:00 +0800
 permalink: /posts/2024-12-16-personal-struggle-2/
-section: personal
-tags: [Personal, Life]
+section: life
+tags: [Life]
 excerpt: "早七起床去北语麦当劳吃豆浆麦吉士、假装有早八的两周作息实验记录。"
 toc: false
 ---

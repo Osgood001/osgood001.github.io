@@ -2,8 +2,8 @@
 title: "个人的奋斗"
 date: 2024-12-12 20:00:00 +0800
 permalink: /posts/2024-12-12-personal-struggle-1/
-section: personal
-tags: [Personal, Life]
+section: life
+tags: [Life]
 excerpt: "五道口路口喜提“治安处罚”的奇妙一天，以及在科研、日常和山顶站岗之间的一点碎碎念。"
 toc: false
 ---
