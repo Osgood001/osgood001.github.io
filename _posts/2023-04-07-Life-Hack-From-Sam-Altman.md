@@ -4,6 +4,8 @@ date:  2033-04-07 23:28:25 +0800
 tags: [Reading, Personal-Development, Tricks]
 comments: true
 # categories: Math, Programming, Reading, Personal-Development, Tricks, Research, News, Daily
+archived: true
+toc: true
 ---
 
 如果你讨厌各种成功人士的鸡汤，但在探索自己人生道路时也面临迷茫，本文将向你提供OpenAI创始人Sam Altman提供的建议。作为同样讨厌鸡汤的人，我发现他的建议意外地有趣且有效，尤其是关于风险承担、第一性原理、指数放大、自信心的论述，和对世界不公平本质的清晰认识。

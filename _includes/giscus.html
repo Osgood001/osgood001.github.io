@@ -1,0 +1,30 @@
+<section class="post-comments" aria-label="Comments">
+  <div class="post-comments__header">
+    <h2 class="post-comments__title">评论 · Comments</h2>
+    <p class="post-comments__hint">基于 GitHub Discussions，使用 GitHub 账号即可登录互动。</p>
+  </div>
+  <div class="giscus-wrapper">
+    <script>
+      (function () {
+        var isDark = document.documentElement.getAttribute('data-theme') === 'dark';
+        var s = document.createElement('script');
+        s.src = 'https://giscus.app/client.js';
+        s.setAttribute('data-repo', 'Osgood001/osgood001.github.io');
+        s.setAttribute('data-repo-id', 'R_kgDOKr02hQ');
+        s.setAttribute('data-category', 'General');
+        s.setAttribute('data-category-id', 'DIC_kwDOKr02hc4DMdvY');
+        s.setAttribute('data-mapping', 'pathname');
+        s.setAttribute('data-strict', '0');
+        s.setAttribute('data-reactions-enabled', '1');
+        s.setAttribute('data-emit-metadata', '0');
+        s.setAttribute('data-input-position', 'top');
+        s.setAttribute('data-theme', isDark ? 'dark_dimmed' : 'light');
+        s.setAttribute('data-lang', 'zh-CN');
+        s.setAttribute('data-loading', 'lazy');
+        s.crossOrigin = 'anonymous';
+        s.async = true;
+        document.currentScript.parentElement.appendChild(s);
+      })();
+    </script>
+  </div>
+</section>

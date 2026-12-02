@@ -2,62 +2,66 @@
 title: "听从己心，疾战则存"
 date: 2025-06-28 20:00:00 +0800
 permalink: /posts/2025-06-28-follow-your-heart/
-section: essays
-tags: [Thinking & Choices, Era & Society, Life]
-excerpt: "毕业季园区里的跳蚤市场、园区的三花猫，以及在信息差与下一阶段路口关于选择的一点思考。"
-toc: false
+tags: [思考与选择, 时代观察, 日常碎碎念, 厨房与美食]
+excerpt: "毕业季园区里的跳蚤市场、三花猫与厨房简餐，以及在信息差与下一阶段路口关于“先做起来”的一点思考。"
+toc: true
+mathjax: false
 ---
+
+## 1. 毕业季园区随感
 
 最近毕业季，在跳蚤市场淘了一些空气炸锅之类的东西，顺便在园区里面转了转。
 
 学生三三两两的走路回工位；毕业生在宿舍门口一件一件地装着行李。几年的生活，他们留下了几篇论文，一些专利，若干仪器，还有代码，文献，实验数据。
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/01.jpg" alt="园区的三花" loading="lazy" decoding="async">
+<figure id="fig-01" class="post-figure">
+  <img src="/images/posts/follow-your-heart/01.jpg" alt="园区的三花" loading="lazy" decoding="async" data-zoomable>
   <figcaption>园区的三花</figcaption>
 </figure>
+
+## 2. 科研与市场的定位鸿沟
 
 大家也开始聊毕业去向，去年毕业了几个师兄，去了阿姆斯特丹和比利时。室友的师兄师姐，有的入职了某某机构，某某公司，或者某某中学
 
 在下一个阶段的路口，信息差的存在，硕博也和填志愿的学生陷入相似的迷茫。
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/02.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async">
+<figure id="fig-02" class="post-figure">
+  <img src="/images/posts/follow-your-heart/02.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async" data-zoomable>
 </figure>
 
 物理并不是一个“好就业”的专业，但是一个核心的学科。在被自然语言处理和计算机视觉变革的世界里，他也在与时俱进，追逐着更久远的室温超导，可控核聚变和量子计算机的故事。
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/03.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async">
+<figure id="fig-03" class="post-figure">
+  <img src="/images/posts/follow-your-heart/03.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async" data-zoomable>
 </figure>
 
 不过市场还撑不起这些野心，机会也只在发达国家，一线城市，顶尖机构的实验室里。
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/04.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async">
+<figure id="fig-04" class="post-figure">
+  <img src="/images/posts/follow-your-heart/04.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async" data-zoomable>
 </figure>
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/05.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async">
+<figure id="fig-05" class="post-figure">
+  <img src="/images/posts/follow-your-heart/05.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async" data-zoomable>
 </figure>
 
 能有还看的过去的就业数据实属不易，毕竟科研机构奖励的，是发展学科的人；而市场奖励的，是能提供即时收益的人。两者的角色和定位鸿沟，要在毕业时艰难的弥合。
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/06.jpg" alt="科研机构的培养，在这点上比大学更甚" loading="lazy" decoding="async">
+<figure id="fig-06" class="post-figure">
+  <img src="/images/posts/follow-your-heart/06.jpg" alt="科研机构的培养，在这点上比大学更甚" loading="lazy" decoding="async" data-zoomable>
   <figcaption>科研机构的培养，在这点上比大学更甚</figcaption>
 </figure>
 
 当然，还有一种思路，就是不强凑，两手抓，既做纯粹的科研，也做赚钱的生计，两者的共通之处是打磨相同的底层能力，比如编程开发，数值建模，推导理解，快速学习…
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/07.jpg" alt="当然，前提是这些能力足够好，然后也能找到变现模式" loading="lazy" decoding="async">
+<figure id="fig-07" class="post-figure">
+  <img src="/images/posts/follow-your-heart/07.jpg" alt="当然，前提是这些能力足够好，然后也能找到变现模式" loading="lazy" decoding="async" data-zoomable>
   <figcaption>当然，前提是这些能力足够好，然后也能找到变现模式</figcaption>
 </figure>
 
 好消息是，技术在开源和共享的基础上，正在以接近指数的速度发展：
 
-新的创新 ＝ k×已有的创新×时间
+> `新的创新 ＝ k×已有的创新×时间`
 
 因此
 
@@ -65,12 +69,12 @@ toc: false
 
 在科技树上点亮的人工智能，现在叫做新质生产力的，直接赋能了所有人。
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/08.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async">
+<figure id="fig-08" class="post-figure">
+  <img src="/images/posts/follow-your-heart/08.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async" data-zoomable>
 </figure>
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/09.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async">
+<figure id="fig-09" class="post-figure">
+  <img src="/images/posts/follow-your-heart/09.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async" data-zoomable>
 </figure>
 
 知识的差距被抹平了，而实际经验和应用能力则显得更为重要，工作量证明和过往经验才是考察一个人能力的重点。（而不是你记得多少事实。）
@@ -79,23 +83,25 @@ toc: false
 
 换句话说，先做起来，你就能够学的很快。
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/10.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async">
+<figure id="fig-10" class="post-figure">
+  <img src="/images/posts/follow-your-heart/10.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async" data-zoomable>
 </figure>
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/11.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async">
+<figure id="fig-11" class="post-figure">
+  <img src="/images/posts/follow-your-heart/11.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async" data-zoomable>
 </figure>
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/12.jpg" alt="而不是等待一切都准备好" loading="lazy" decoding="async">
+<figure id="fig-12" class="post-figure">
+  <img src="/images/posts/follow-your-heart/12.jpg" alt="而不是等待一切都准备好" loading="lazy" decoding="async" data-zoomable>
   <figcaption>而不是等待一切都准备好</figcaption>
 </figure>
 
+## 3. AI 时代的边干边学
+
 所以，这个时代，初中生可以开始独立开发，高中生也能去做前沿课题，跨行业者也能快速提高。而所谓本专业的人，如果投入的精力和思考远不如前者，被超越只是时间问题。
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/13.jpg" alt="四舍五入我也曾就读于石大附中🤓懂的都懂" loading="lazy" decoding="async">
+<figure id="fig-13" class="post-figure">
+  <img src="/images/posts/follow-your-heart/13.jpg" alt="四舍五入我也曾就读于石大附中🤓懂的都懂" loading="lazy" decoding="async" data-zoomable>
   <figcaption>四舍五入我也曾就读于石大附中🤓懂的都懂</figcaption>
 </figure>
 
@@ -109,16 +115,18 @@ toc: false
 
 是的，我说的这个也是转行者的心态：不要纠结于要不要学完新行业的基础知识，直接上手，边干边学。（然后你才会发现你是不是真喜欢）
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/14.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async">
+<figure id="fig-14" class="post-figure">
+  <img src="/images/posts/follow-your-heart/14.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async" data-zoomable>
 </figure>
 
 这一点也适用于日常生活，想要做什么就去做，做的过程中发现风险和困难了再考虑怎么处理，而不是一开始就假设许多困难，导致停滞不前。
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/15.jpg" alt="和朋友一起做的简餐" loading="lazy" decoding="async">
+<figure id="fig-15" class="post-figure">
+  <img src="/images/posts/follow-your-heart/15.jpg" alt="和朋友一起做的简餐" loading="lazy" decoding="async" data-zoomable>
   <figcaption>和朋友一起做的简餐</figcaption>
 </figure>
+
+## 4. 先假设你会做：风险拆解与行动
 
 如果别人让你做一件事，你下意识觉得不好，也别急着拒绝，先抱着你会做这件事的想法，然后积极思考和调研什么地方可能有坑，如何避免。
 
@@ -126,20 +134,19 @@ toc: false
 
 你如果下意识觉得有风险，那就不会买，事情到此截止。
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/16.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async">
+<figure id="fig-16" class="post-figure">
+  <img src="/images/posts/follow-your-heart/16.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async" data-zoomable>
 </figure>
 
 但如果你抱着肯定会买的心态，甚至直接买了，你下一步的行动自然是：
 
-分析风险（基本面，朋友建议靠谱程度，你真正的承受能力）
-
-制定计划（止损止盈，定期观察，风险对冲）
+1. 分析风险（基本面，朋友建议靠谱程度，你真正的承受能力）
+1. 制定计划（止损止盈，定期观察，风险对冲）
 
 显然，后者你能学到更多，而且，“抱着要买的心态”，你会更较真。
 
-<figure class="journal-figure">
-  <img src="/images/posts/follow-your-heart/17.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async">
+<figure id="fig-17" class="post-figure">
+  <img src="/images/posts/follow-your-heart/17.jpg" alt="听从己心，疾战则存" loading="lazy" decoding="async" data-zoomable>
 </figure>
 
 即使在分析后你可能还是没有买，这也是在你完成了这一系列操作之后做出的决定，不可同日而语了。

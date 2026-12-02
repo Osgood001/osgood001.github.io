@@ -1,31 +1,116 @@
----
-layout: compress
----
-
-{% include base_path %}
-
 <!doctype html>
-<html lang="{{ site.locale | slice: 0,2 }}" class="no-js">
+<html lang="zh-CN">
   <head>
-    {% include head.html %}
-    {% include head/custom.html %}
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% include seo.html %}
+    {% include scholar_meta.html %}
+    <link href="{% if site.atom_feed.path %}{{ site.atom_feed.path }}{% else %}{{ '/feed.xml' | relative_url }}{% endif %}" type="application/atom+xml" rel="alternate" title="{{ site.title }} Feed">
+
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/images/apple-touch-icon-180x180.png?v=M44lzPylqQ' | relative_url }}">
+    <link rel="icon" type="image/png" href="{{ '/images/favicon-32x32.png?v=M44lzPylqQ' | relative_url }}" sizes="32x32">
+    <link rel="icon" type="image/png" href="{{ '/images/favicon-16x16.png?v=M44lzPylqQ' | relative_url }}" sizes="16x16">
+    <link rel="shortcut icon" href="{{ '/images/favicon.ico?v=M44lzPylqQ' | relative_url }}">
+
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('osgood-theme');
+          var preferDark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+          var theme = saved || (preferDark ? 'dark' : 'light');
+          document.documentElement.setAttribute('data-theme', theme);
+        } catch (e) {}
+      })();
+    </script>
+
+    <link rel="stylesheet" href="{{ '/assets/css/site.css' | relative_url }}">
+
+    {% if page.mathjax == true %}
+      <script>
+        window.MathJax = {
+          tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], processEscapes: true }
+        };
+      </script>
+      <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js" async></script>
+    {% endif %}
   </head>
 
   <body>
+    <header class="site-header">
+      <div class="site-header__inner">
+        <a class="site-brand" href="{{ '/' | relative_url }}">{{ site.title }}</a>
 
-    {% include browser-upgrade.html %}
-    {% include masthead.html %}
+        <div class="site-header__right">
+          <nav class="site-nav" aria-label="Main navigation">
+            {% for link in site.data.navigation.main %}
+              {% assign is_current = false %}
+              {% if page.url == link.url %}
+                {% assign is_current = true %}
+              {% elsif link.url == '/' and page.collection == 'posts' and page.archived != true %}
+                {% assign is_current = true %}
+              {% elsif link.url == '/archive/' and page.collection == 'posts' and page.archived == true %}
+                {% assign is_current = true %}
+              {% endif %}
+              <a
+                class="site-nav__link{% if is_current %} is-current{% endif %}"
+                href="{{ link.url | relative_url }}"
+                {% if is_current %}aria-current="page"{% endif %}
+              >{{ link.title }}</a>
+            {% endfor %}
+          </nav>
 
-    {{ content }}
+          <button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换深色/浅色主题" title="切换主题">
+            <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="4"></circle>
+              <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+            </svg>
+            <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </header>
 
-    <div class="page__footer">
-      <footer>
-        {% include footer/custom.html %}
-        {% include footer.html %}
-      </footer>
+    <div class="site-main">
+      {{ content }}
     </div>
 
-    {% include scripts.html %}
+    <footer class="site-footer">
+      <div class="site-footer__inner">
+        <span>&copy; {{ site.time | date: '%Y' }} {{ site.name | default: 'Shigang Ou' }}</span>
+        <div class="site-footer__links">
+          <a href="https://github.com/osgood001" target="_blank" rel="noopener">GitHub</a>
+          <a href="https://scholar.google.com/citations?user=_WLGIQsAAAAJ" target="_blank" rel="noopener">Scholar</a>
+          <a href="{{ '/feed.xml' | relative_url }}">RSS</a>
+          <a href="{{ '/cv.pdf' | relative_url }}">CV</a>
+        </div>
+      </div>
+    </footer>
 
+    <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" hidden>
+      <div class="lightbox__backdrop" data-lightbox-close></div>
+      <div class="lightbox__panel">
+        <button type="button" class="lightbox__close" data-lightbox-close aria-label="关闭大图">&times;</button>
+        <button type="button" class="lightbox__nav lightbox__nav--prev" data-lightbox-prev aria-label="上一张">&#8249;</button>
+        <button type="button" class="lightbox__nav lightbox__nav--next" data-lightbox-next aria-label="下一张">&#8250;</button>
+        <div class="lightbox__media">
+          <img id="lightbox-img" src="" alt="">
+        </div>
+        <div class="lightbox__caption">
+          <div class="lightbox__caption-main">
+            <span class="lightbox__counter" id="lightbox-counter"></span>
+            <h3 class="lightbox__title" id="lightbox-title"></h3>
+            <p class="lightbox__meta" id="lightbox-meta"></p>
+            <p class="lightbox__quote" id="lightbox-quote"></p>
+          </div>
+          <a class="citation-link citation-link--lg" id="lightbox-citation" href="#" hidden>
+            前往原文出处 <span aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <script src="{{ '/assets/js/site.js' | relative_url }}" defer></script>
   </body>
 </html>

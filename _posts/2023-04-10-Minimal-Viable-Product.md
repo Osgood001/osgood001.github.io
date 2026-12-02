@@ -2,6 +2,8 @@
 title: "Minimal Viable Product in Scientific Research"
 date: 2023-04-10 22:17:16 +0200
 tags: [Research,Tricks]
+archived: true
+toc: true
 ---
 
 本文是基于最小可行产品概念发散出的科研效率idea，简单来说就是：

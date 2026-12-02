@@ -1,131 +1,88 @@
 ---
 layout: default
 title: "Osgood's Log"
-description: "Notes on AI agents, scientific research, and things I'm learning."
+description: "Shigang Ou 的个人博客：时代观察、思维与选择、AI 科研与日常厨房随笔。"
 author_profile: false
 ---
 
-<main id="main" class="journal-home" role="main">
-  <h1 class="sr-only">Osgood's Log</h1>
-  <header class="journal-intro">
-    <p>Hi, this is Shigang. I'm documenting my learning notes on AI agents, scientific research, and other things I find interesting.</p>
-    <a class="journal-intro__link" href="{{ '/about/' | relative_url }}">More about me &rarr;</a>
+{% assign active_posts = site.posts | where_exp: "p", "p.archived != true" %}
+{% assign seen_tags = "|" %}
+{% for post in active_posts %}
+  {% for tag in post.tags %}
+    {% capture needle %}|{{ tag }}|{% endcapture %}
+    {% unless seen_tags contains needle %}
+      {% assign seen_tags = seen_tags | append: tag | append: "|" %}
+    {% endunless %}
+  {% endfor %}
+{% endfor %}
+{% assign unique_tags = seen_tags | split: "|" %}
+
+<main id="main" class="page-shell page-shell--medium" role="main">
+  <header class="home-intro">
+    <div class="home-intro__text">
+      <h1 class="home-intro__title">Hi, I'm Shigang.</h1>
+      <p class="home-intro__desc">中科院物理所直博生，记录时代观察、思考选择、AI 科研与厨房日常。旧版科研技术笔记已移至 <a href="{{ '/archive/' | relative_url }}">Archive</a>，美食照片收录在 <a href="{{ '/gallery/' | relative_url }}">Gallery</a>。</p>
+    </div>
   </header>
 
-  <div class="journal-posts">
-    <nav class="journal-filter" aria-label="Filter posts by category">
-      <button type="button" class="journal-filter__btn is-active" data-filter="all" aria-pressed="true">All</button>
-      <button type="button" class="journal-filter__btn" data-filter="research" aria-pressed="false">Research &amp; Tech</button>
-      <button type="button" class="journal-filter__btn" data-filter="essays" aria-pressed="false">Essays</button>
-      <button type="button" class="journal-filter__btn" data-filter="life" aria-pressed="false">Life</button>
-    </nav>
-
-    <div class="journal-active-tag" hidden aria-live="polite">
-      <span>Filtered by <strong data-active-tag-label></strong></span>
-      <button type="button" class="journal-active-tag__clear" aria-label="Clear tag filter">Clear &times;</button>
+  <section class="home-filter" aria-label="Filter posts by tag">
+    <div class="pill-bar" id="home-tag-bar">
+      <button type="button" class="pill-btn is-active" data-tag-filter="all" aria-pressed="true">
+        全部 <span class="pill-count">{{ active_posts.size }}</span>
+      </button>
+      {% for tag in unique_tags %}
+        {% if tag != "" %}
+          {% assign tcount = 0 %}
+          {% for p in active_posts %}
+            {% if p.tags contains tag %}
+              {% assign tcount = tcount | plus: 1 %}
+            {% endif %}
+          {% endfor %}
+          <button type="button" class="pill-btn" data-tag-filter="{{ tag | escape }}" aria-pressed="false">
+            #{{ tag }} <span class="pill-count">{{ tcount }}</span>
+          </button>
+        {% endif %}
+      {% endfor %}
     </div>
+    <p class="home-filter__status" id="home-filter-status" hidden></p>
+  </section>
 
+  <section class="home-feed" aria-label="Blog posts">
     {% assign current_year = '' %}
-    {% for post in site.posts %}
+    {% for post in active_posts %}
       {% assign post_year = post.date | date: '%Y' %}
       {% if post_year != current_year %}
-        {% unless forloop.first %}</section>{% endunless %}
-        <section class="journal-year" aria-labelledby="year-{{ post_year }}">
-        <h2 id="year-{{ post_year }}" class="journal-year__title">{{ post_year }}</h2>
+        {% unless forloop.first %}</div></section>{% endunless %}
+        <section class="year-group" aria-labelledby="year-{{ post_year }}">
+          <h2 id="year-{{ post_year }}" class="year-group__title">{{ post_year }}</h2>
+          <div class="feed-list">
         {% assign current_year = post_year %}
       {% endif %}
-      <article class="journal-post" data-section="{{ post.section | default: 'research' }}" data-tags="{{ post.tags | join: '|' }}">
-        <time class="journal-post__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%b %-d' }}</time>
-        <div class="journal-post__body">
-          <h3 class="journal-post__title"><a href="{{ post.url | relative_url }}">{{ post.title }}</a></h3>
-          {% if post.published == false %}<span class="journal-post__draft">Draft</span>{% endif %}
+
+      <article class="feed-item" data-tags="{{ post.tags | join: '|' }}">
+        <time class="feed-item__date" datetime="{{ post.date | date_to_xmlschema }}">{{ post.date | date: '%m-%d' }}</time>
+        <div class="feed-item__body">
+          <div class="feed-item__header">
+            <h3 class="feed-item__title">
+              <a href="{{ post.url | relative_url }}">{{ post.title }}</a>
+            </h3>
+            {% if post.series %}
+              <span class="badge badge--series">{{ post.series }}{% if post.series_order %} #{{ post.series_order }}{% endif %}</span>
+            {% endif %}
+          </div>
           {% if post.excerpt %}
-            {% assign summary = post.excerpt | markdownify | strip_html | strip_newlines | strip %}
-            <p class="journal-post__excerpt">{{ summary | truncate: 240 }}</p>
+            <p class="feed-item__excerpt">{{ post.excerpt | markdownify | strip_html | strip_newlines | strip | truncate: 240 }}</p>
           {% endif %}
           {% if post.tags and post.tags.size > 0 %}
-            <div class="journal-post__tags" aria-label="Post tags">
+            <div class="feed-item__tags">
               {% for tag in post.tags %}
-                <button type="button" class="journal-tag" data-tag="{{ tag | escape }}" aria-pressed="false">#{{ tag }}</button>
+                <button type="button" class="tag-chip" data-tag-pick="{{ tag | escape }}">#{{ tag }}</button>
               {% endfor %}
             </div>
           {% endif %}
         </div>
       </article>
     {% endfor %}
-    {% if site.posts.size > 0 %}</section>{% endif %}
-  </div>
+    {% if active_posts.size > 0 %}</div></section>{% endif %}
+  </section>
 </main>
-
-<script>
-(function () {
-  var btns = document.querySelectorAll('.journal-filter__btn');
-  var posts = document.querySelectorAll('.journal-post');
-  var years = document.querySelectorAll('.journal-year');
-  var tagBtns = document.querySelectorAll('.journal-tag');
-  var activeTagBar = document.querySelector('.journal-active-tag');
-  var activeTagLabel = document.querySelector('[data-active-tag-label]');
-  var clearTagBtn = document.querySelector('.journal-active-tag__clear');
-
-  var activeSection = 'all';
-  var activeTag = '';
-
-  function applyFilters() {
-    posts.forEach(function (p) {
-      var sec = p.getAttribute('data-section') || 'research';
-      var rawTags = p.getAttribute('data-tags') || '';
-      var tags = rawTags ? rawTags.split('|') : [];
-      var matchSection = activeSection === 'all' || sec === activeSection;
-      var matchTag = !activeTag || tags.indexOf(activeTag) !== -1;
-      p.style.display = (matchSection && matchTag) ? '' : 'none';
-    });
-
-    years.forEach(function (y) {
-      var visible = Array.prototype.some.call(y.querySelectorAll('.journal-post'), function (p) {
-        return p.style.display !== 'none';
-      });
-      y.style.display = visible ? '' : 'none';
-    });
-
-    tagBtns.forEach(function (tb) {
-      var isMatch = activeTag !== '' && tb.getAttribute('data-tag') === activeTag;
-      tb.classList.toggle('is-active', isMatch);
-      tb.setAttribute('aria-pressed', isMatch ? 'true' : 'false');
-    });
-
-    if (activeTag) {
-      activeTagLabel.textContent = '#' + activeTag;
-      activeTagBar.hidden = false;
-    } else {
-      activeTagBar.hidden = true;
-    }
-  }
-
-  btns.forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      activeSection = btn.getAttribute('data-filter');
-      btns.forEach(function (b) {
-        var active = b === btn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      applyFilters();
-    });
-  });
-
-  tagBtns.forEach(function (tb) {
-    tb.addEventListener('click', function () {
-      var clicked = tb.getAttribute('data-tag');
-      activeTag = (activeTag === clicked) ? '' : clicked;
-      applyFilters();
-    });
-  });
-
-  if (clearTagBtn) {
-    clearTagBtn.addEventListener('click', function () {
-      activeTag = '';
-      applyFilters();
-    });
-  }
-})();
-</script>

@@ -13,6 +13,8 @@ citation_publisher: "Shigang Ou"
 citation_public_url: "https://osgood001.github.io/posts/2026-07-04-vibe-research-lab-agents/"
 citation_fulltext_html_url: "https://osgood001.github.io/posts/2026-07-04-vibe-research-lab-agents/"
 citation_keywords: ["research agents", "scientific workflow", "AI for science", "agent infrastructure", "expert steering", "vibe research"]
+archived: true
+toc: true
 ---
 
 <style>

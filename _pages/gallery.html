@@ -1,0 +1,57 @@
+---
+layout: default
+title: "Gallery · 厨房与美食"
+permalink: /gallery/
+description: "散落在各篇随笔里的下厨作品与美食记录，支持大图预览与原文 Citation 定位跳转。"
+---
+
+<main id="main" class="page-shell page-shell--wide" role="main">
+  <header class="page-hero">
+    <p class="page-hero__eyebrow">GALLERY &amp; CITATIONS</p>
+    <h1 class="page-hero__title">厨房与美食</h1>
+    <p class="page-hero__desc">散落在各篇日志里的下厨实验与觅食记录。点击任意照片可查看大图，点击「出自」链接可直接跳转到原文章节的对应配图。</p>
+
+    <div class="pill-bar" role="group" aria-label="Filter gallery by category">
+      <button type="button" class="pill-btn is-active" data-gallery-filter="all" aria-pressed="true">全部 <span class="pill-count">{{ site.data.gallery.size }}</span></button>
+      <button type="button" class="pill-btn" data-gallery-filter="自制料理" aria-pressed="false">自制料理</button>
+      <button type="button" class="pill-btn" data-gallery-filter="外出觅食" aria-pressed="false">外出觅食</button>
+    </div>
+  </header>
+
+  <section class="gallery-grid" aria-label="Food gallery">
+    {% for item in site.data.gallery %}
+      <article class="gallery-card" data-gallery-category="{{ item.category }}">
+        <button
+          type="button"
+          class="gallery-card__media"
+          data-lightbox-item
+          data-index="{{ forloop.index0 }}"
+          data-src="{{ item.image | relative_url }}"
+          data-title="{{ item.title | escape }}"
+          data-meta="{{ item.category | escape }} · {{ item.date }}"
+          data-quote="{{ item.quote | escape }}"
+          data-citation-title="{{ item.post_title | escape }}"
+          data-citation-url="{{ item.post_url | relative_url }}"
+          aria-label="放大查看：{{ item.title | escape }}"
+        >
+          <img src="{{ item.image | relative_url }}" alt="{{ item.title | escape }}" loading="lazy" decoding="async">
+          <span class="gallery-card__zoom-hint" aria-hidden="true">查看大图</span>
+        </button>
+
+        <div class="gallery-card__body">
+          <div class="gallery-card__top">
+            <h2 class="gallery-card__title">{{ item.title }}</h2>
+            <span class="badge badge--subtle">{{ item.category }}</span>
+          </div>
+          <p class="gallery-card__quote">“{{ item.quote }}”</p>
+          <div class="gallery-card__footer">
+            <time class="gallery-card__date" datetime="{{ item.date }}">{{ item.date }}</time>
+            <a class="citation-link" href="{{ item.post_url | relative_url }}">
+              出自《{{ item.post_title }}》 <span aria-hidden="true">↗</span>
+            </a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+</main>

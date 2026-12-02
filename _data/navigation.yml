@@ -1,7 +1,9 @@
 main:
   - title: "Posts"
     url: /
-  - title: "About"
-    url: /about/
+  - title: "Gallery"
+    url: /gallery/
+  - title: "Archive"
+    url: /archive/
   - title: "CV"
     url: /cv.pdf

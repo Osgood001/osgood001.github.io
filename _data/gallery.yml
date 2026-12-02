@@ -1,0 +1,71 @@
+- id: food-1
+  title: "和朋友一起做的简餐"
+  category: "自制料理"
+  date: "2025-06-28"
+  image: "/images/posts/follow-your-heart/15.jpg"
+  quote: "想要做什么就去做，做的过程中发现风险和困难了再考虑怎么处理，而不是一开始就假设许多困难，导致停滞不前。"
+  post_title: "听从己心，疾战则存"
+  post_url: "/posts/2025-06-28-follow-your-heart/#fig-15"
+
+- id: food-2
+  title: "家常炒蛋炒面"
+  category: "自制料理"
+  date: "2025-06-28"
+  image: "/images/posts/follow-your-heart/10.jpg"
+  quote: "换句话说，先做起来，你就能够学的很快。"
+  post_title: "听从己心，疾战则存"
+  post_url: "/posts/2025-06-28-follow-your-heart/#fig-10"
+
+- id: food-3
+  title: "红油酸辣土豆粉"
+  category: "自制料理"
+  date: "2025-06-28"
+  image: "/images/posts/follow-your-heart/11.jpg"
+  quote: "先做起来，你就能够学的很快。"
+  post_title: "听从己心，疾战则存"
+  post_url: "/posts/2025-06-28-follow-your-heart/#fig-11"
+
+- id: food-4
+  title: "现打草莓奶昔"
+  category: "自制料理"
+  date: "2025-06-28"
+  image: "/images/posts/follow-your-heart/12.jpg"
+  quote: "而不是等待一切都准备好。"
+  post_title: "听从己心，疾战则存"
+  post_url: "/posts/2025-06-28-follow-your-heart/#fig-12"
+
+- id: food-5
+  title: "电饭煲清汤鸡肉豆芽面"
+  category: "自制料理"
+  date: "2025-06-03"
+  image: "/images/posts/daily-life-notes/02.jpg"
+  quote: "健康的过分——本着最小作用量原则，就放了点盐，简单的烹饪却味道鲜美，远胜食堂外卖。"
+  post_title: "还是一点日常这样"
+  post_url: "/posts/2025-06-03-daily-life-notes/#fig-02"
+
+- id: food-6
+  title: "丐帮套装与电饭煲备菜"
+  category: "自制料理"
+  date: "2025-06-03"
+  image: "/images/posts/daily-life-notes/01.jpg"
+  quote: "使用如下丐帮套装，外加一口电饭煲，如此而已。没有买锅，没有买铲，电饭煲直接炖。"
+  post_title: "还是一点日常这样"
+  post_url: "/posts/2025-06-03-daily-life-notes/#fig-01"
+
+- id: food-7
+  title: "麻辣干锅与瓦罐汤"
+  category: "外出觅食"
+  date: "2025-07-04"
+  image: "/images/posts/just-panic-and-just-do-it/05.jpg"
+  quote: "如果没有法律和他人阻碍的话，我肯定是想吃饭不给钱的🐶"
+  post_title: "Just Panic and just do it"
+  post_url: "/posts/2025-07-04-just-panic-and-just-do-it/#fig-05"
+
+- id: food-8
+  title: "紫薯草莓水果冰粉"
+  category: "外出觅食"
+  date: "2025-07-04"
+  image: "/images/posts/just-panic-and-just-do-it/04.jpg"
+  quote: "如果没有法律和他人阻碍的话，我肯定是想吃饭不给钱的🐶"
+  post_title: "Just Panic and just do it"
+  post_url: "/posts/2025-07-04-just-panic-and-just-do-it/#fig-04"
